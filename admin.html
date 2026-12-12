@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Админ</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>body{font-family:-apple-system,sans-serif;background:#0b0b16;color:#eef;max-width:640px;margin:auto;padding:16px}
+input,button{padding:12px 14px;border-radius:14px;border:1px solid #445;background:#1b1b2e;color:#fff;font:inherit;margin:4px 4px 4px 0}
+button{background:#3b82f6;border:0;font-weight:600;cursor:pointer}button.g{background:#2a2a40}
+.row{background:#16162a;border-radius:16px;padding:12px;margin:8px 0;word-break:break-all}small{color:#99a}</style></head><body>
+<h2>Админ-панель Premium</h2><div id="st"></div>
+<div id="app" style="display:none">
+<input id="uid" placeholder="ID пользователя (из Telegram)" style="width:100%"><input id="note" placeholder="Заметка / email" style="width:100%">
+<div><button onclick="give(15)">+15 дн</button><button onclick="give(30)">+30 дн</button><button onclick="give(90)">+3 мес</button><button onclick="give(180)">+6 мес</button><button onclick="give(365)">+1 год</button></div>
+<h3>Пользователи</h3><div id="list"></div></div>
+<script>
+const FIREBASE_CONFIG = {apiKey:"AIzaSyDa8errUqxxCmjjYQ5qmnpc4RYuhDIUM3k",authDomain:"docmarket-48390.firebaseapp.com",projectId:"docmarket-48390",storageBucket:"docmarket-48390.firebasestorage.app",messagingSenderId:"480171574199",appId:"1:480171574199:web:c06aae2adc7f7012645e32"}; // тот же, что в index.html
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+firebase.initializeApp(FIREBASE_CONFIG);const auth=firebase.auth(),db=firebase.firestore();
+auth.onAuthStateChanged(u=>{if(!u){$("app").style.display="none";$("st").innerHTML='<button onclick="auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())">Войти через Google</button>';return}
+ $("st").innerHTML=esc(u.email)+' <button class="g" onclick="auth.signOut()">Выйти</button>';load()});
+async function load(){try{const q=await db.collection("users").get();$("app").style.display="block";
+ $("list").innerHTML=q.docs.map(d=>{const x=d.data(),t=x.premiumUntil&&x.premiumUntil.toDate();
+  return `<div class="row"><b>${esc(x.note||"—")}</b><br><small>${esc(d.id)}</small><br>${t?(t>new Date()?"✅ до ":"⌛ истёк ")+t.toLocaleDateString():"—"}
+  <br><button class="g" onclick="uid.value='${esc(d.id)}';note.value='${esc(x.note||"")}'">Выбрать</button><button class="g" onclick="del('${esc(d.id)}')">Снять Premium</button></div>`}).join("")||"Пусто"}
+ catch(e){$("st").innerHTML+="<br>⛔ Нет доступа (вы не админ)";$("app").style.display="none"}}
+async function give(days){const id=$("uid").value.trim();if(!id)return alert("Введите ID");
+ const ref=db.collection("users").doc(id),d=await ref.get(),old=d.exists&&d.data().premiumUntil&&d.data().premiumUntil.toDate();
+ const base=old&&old>new Date()?old:new Date();base.setDate(base.getDate()+days);
+ await ref.set({premiumUntil:firebase.firestore.Timestamp.fromDate(base),note:$("note").value.trim()},{merge:true});load()}
+async function del(id){if(confirm("Снять Premium?")){await db.collection("users").doc(id).delete();load()}}
+</script></body></html>

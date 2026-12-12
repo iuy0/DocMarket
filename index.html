@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Документы для работы и учёбы</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--bg:#07070f;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--tx:#eef0ff;--mut:#9aa0bf;--acc:#3b82f6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(600px 400px at 10% 5%,#2b3f6e,transparent),radial-gradient(600px 400px at 95% 20%,#5a3460,transparent),var(--bg);min-height:100vh;padding:16px 16px 110px}
+.wrap{max-width:900px;margin:auto}h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:24px 0 10px}p.sub{color:var(--mut);font-size:17px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:22px;margin:16px 0;backdrop-filter:blur(16px)}
+.card h3{margin:0 0 6px;font-size:22px}.card p{margin:0;color:var(--mut)}.dim{opacity:.5}
+input,textarea,select{width:100%;padding:14px 16px;margin:6px 0;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);font:inherit}
+textarea{min-height:80px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:999px;padding:13px 22px;font:600 16px inherit;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);margin:6px 6px 6px 0}
+button.p{background:linear-gradient(#5b9bff,#3b82f6);box-shadow:0 6px 20px #3b82f655}
+label{display:block;color:var(--mut);font-weight:600;margin-top:14px}
+.paper{background:#fff;color:#111;border-radius:22px;padding:34px;position:relative;overflow:hidden;margin-top:16px}
+.paper h2{margin:0;font-size:32px}.paper .s{color:#2f6fe0;font-weight:700;font-size:14px;margin:18px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 40px sans-serif;color:rgba(0,0,0,.08);transform:rotate(-30deg);pointer-events:none}
+.title{font-family:"Times New Roman",serif;text-align:center;min-height:700px;display:flex;flex-direction:column;justify-content:space-between}
+nav{position:fixed;left:12px;right:12px;bottom:14px;max-width:880px;margin:auto;display:flex;justify-content:space-around;padding:16px;border-radius:999px;background:rgba(120,125,150,.35);border:1px solid var(--line);backdrop-filter:blur(20px)}
+nav a{color:#fff;font-weight:600;text-decoration:none}nav a.on{color:#9cc2ff}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price div{text-align:center;border:1px solid var(--line);border-radius:22px;padding:16px}.price b{display:block;font-size:22px;margin:6px 0}
+#user{display:flex;align-items:center;gap:10px;justify-content:flex-end}#user img{width:34px;border-radius:50%}
+section{display:none}section.on{display:block}
+@media print{body:not(.pp) .paper{display:none!important}body:not(.pp)::after{content:"Скачивание — через кнопку на сайте";display:block;padding:40px;color:#000}body{background:#fff;padding:0}body>*:not(.wrap),nav,.np,.card{display:none!important}section.on .paper{display:block!important;border-radius:0;margin:0}}
+</style></head><body><div class="wrap">
+<div class="np" style="display:flex;justify-content:space-between;align-items:center"><button id="lbtn" onclick="setUI(ui=='ru'?'uz':'ru')">O'zbekcha</button><div id="user"><div id="gbtn"></div></div></div>
+
+<section id="home" class="on">
+<h1>Документы для работы и учёбы</h1>
+<p class="sub">Резюме, сопроводительные письма и титульные листы по требованиям вуза.</p>
+<div class="card" onclick="go('resume')"><h3>Резюме</h3><p>PDF и Word, три языка, перевод в один клик. Возраст считается сам.</p></div>
+<div class="card" onclick="go('letter')"><h3>Сопроводительное письмо</h3><p>Письмо под вакансию. Данные берутся из резюме.</p></div>
+<div class="card" onclick="go('student')"><h3>Студенческие работы</h3><p>Титульный лист и оглавление для реферата, курсовой, диплома.</p></div>
+<div class="card"><h3>Premium — без водяного знака</h3><p>Оплата переводом, затем отправьте чек в Telegram.</p><br>
+<div class="price"><div>15 дней<b>35 000 сум</b><button class="p" onclick="buy('15 дней')">Купить</button></div>
+<div>30 дней<b>60 000 сум</b><button class="p" onclick="buy('30 дней')">Купить</button></div>
+<div>3 месяца<b>160 000 сум</b><button class="p" onclick="buy('3 месяца')">Купить</button></div>
+<div>6 месяцев<b>300 000 сум</b><button class="p" onclick="buy('6 месяцев')">Купить</button></div>
+<div>1 год<b>590 000 сум</b><button class="p" onclick="buy('1 год')">Купить</button></div></div></div>
+</section>
+
+<section id="resume">
+<h1>Резюме</h1>
+<div class="card np">
+<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<p style="font-size:14px;color:var(--mut)">Войдите через Google, чтобы скачать. Бесплатно — с водяным знаком.</p>
+<label>Язык и перевод</label>
+<div class="row"><select id="lang"><option value="ru">Русский</option><option value="uz">O'zbek</option><option value="en">English</option></select>
+<button id="tbtn" onclick="translateCV()">Перевести резюме</button></div>
+<p style="font-size:13px;color:var(--mut)">Тексты для перевода отправляются в сервис MyMemory.</p>
+<label>Контакты</label>
+<input id="name" placeholder="Имя и фамилия"><input id="pos" placeholder="Должность">
+<div class="row"><input id="mail" placeholder="Email"><input id="tel" placeholder="Телефон"></div>
+<input id="city" placeholder="Город">
+<label>Личные данные</label>
+<div class="row"><input id="year" type="number" placeholder="Год рождения"><input id="exp" type="number" placeholder="Стаж, лет"></div>
+<div class="row"><input id="langs" placeholder="Языки"><input id="sal" placeholder="Зарплата"></div>
+<label>О себе</label><textarea id="about"></textarea>
+<label>Опыт</label><input id="job" placeholder="Должность — компания"><input id="per" placeholder="Период"><textarea id="duty" placeholder="Достижения, каждое с новой строки"></textarea>
+<label>Образование</label><input id="edu" placeholder="Учебное заведение, специальность, период">
+<label>Навыки</label><textarea id="skills"></textarea>
+</div>
+<div class="paper" id="cv"></div>
+</section>
+
+<section id="letter">
+<h1>Сопроводительное письмо</h1>
+<div class="card np">
+<button onclick="fromCV()">Взять данные из резюме</button>
+<input id="lname" placeholder="Ваше имя"><input id="vac" placeholder="Вакансия"><input id="comp" placeholder="Компания">
+<input id="hr" placeholder="Имя рекрутера (если знаете)"><textarea id="lexp" placeholder="Коротко о вашем опыте"></textarea>
+<textarea id="lval" placeholder="Чем вы полезны компании"></textarea><input id="lcon" placeholder="Телефон или email">
+</div>
+<div class="card np"><textarea id="ltext" style="min-height:260px"></textarea>
+<button class="p" onclick="navigator.clipboard.writeText(ltext.value)">Скопировать</button><button onclick="save(ltext.value,'pismo.txt','text/plain')">Скачать .txt</button></div>
+</section>
+
+<section id="student">
+<h1>Студенческие работы</h1>
+<div class="card np">
+<select id="wtype"><option>РЕФЕРАТ</option><option>КУРСОВАЯ РАБОТА</option><option>МУСТАҚИЛ ИШ</option><option>ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА</option></select>
+<input id="min" value="МИНИСТЕРСТВО ВЫСШЕГО ОБРАЗОВАНИЯ, НАУКИ И ИННОВАЦИЙ РЕСПУБЛИКИ УЗБЕКИСТАН">
+<input id="uni" placeholder="Университет"><input id="fac" placeholder="Факультет, кафедра"><input id="disc" placeholder="Дисциплина">
+<textarea id="topic" placeholder="Тема работы"></textarea>
+<div class="row"><input id="st" placeholder="Студент (ФИО)"><input id="grp" placeholder="Группа"></div>
+<input id="chk" placeholder="Проверил (ФИО, должность)">
+<div class="row"><input id="tcity" value="Ташкент"><input id="tyear" value="2026"></div>
+<textarea id="toc" placeholder="Оглавление: раздел | страница, например: Введение | 3"></textarea>
+<button class="p" onclick="dl('pdf')">Печать / PDF</button>
+</div>
+<div class="paper title" id="tp"></div><div class="paper" id="tocp" style="font-family:'Times New Roman',serif"></div>
+</section>
+</div>
+
+<nav><a href="#" onclick="go('home')">Главная</a><a href="#" onclick="go('resume')">Резюме</a><a href="#" onclick="go('letter')">Письмо</a><a href="#" onclick="go('student')">Студентам</a></nav>
+
+<script>
+// ===== НАСТРОЙКИ =====
+const FIREBASE_CONFIG = {apiKey:"AIzaSyDa8errUqxxCmjjYQ5qmnpc4RYuhDIUM3k",authDomain:"docmarket-48390.firebaseapp.com",projectId:"docmarket-48390",storageBucket:"docmarket-48390.firebasestorage.app",messagingSenderId:"480171574199",appId:"1:480171574199:web:c06aae2adc7f7012645e32"}; // из консоли Firebase
+const TELEGRAM = "your_username";       // ваш Telegram без @
+const MYMEMORY_EMAIL = "";              // ваш email -> лимит перевода 50 000 символов/день
+// =====================
+const $=id=>document.getElementById(id), v=id=>($(id).value||"").trim(), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let user=null, premium=false;
+function go(s){document.querySelectorAll("section").forEach(e=>e.classList.toggle("on",e.id==s));const i=["home","resume","letter","student"].indexOf(s);document.querySelectorAll("nav a").forEach((a,j)=>a.classList.toggle("on",j==i));scrollTo(0,0)}
+function buy(p){if(!user)return alert("Сначала войдите через Google");open(`https://t.me/${TELEGRAM}?text=`+encodeURIComponent(`Хочу Premium: ${p}. Мой аккаунт: ${user.email} / ID: ${auth.currentUser.uid}`))}
+
+// --- Вход через Firebase (Google) + Premium из Firestore ---
+let auth=null,db=null;
+try{if(!window.firebase||FIREBASE_CONFIG.apiKey==="...")throw 0;firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore()}catch(e){console.warn("Firebase не настроен")}
+function login(){if(!auth)return alert("Вход не настроен: вставьте FIREBASE_CONFIG");auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert("Ошибка входа: "+e.code))}
+function logout(){auth&&auth.signOut()}
+if(auth)auth.onAuthStateChanged(async u=>{user=u?{name:u.displayName||u.email,email:u.email,pic:u.photoURL||""}:null;premium=false;
+ if(u){try{const d=await db.collection("users").doc(u.uid).get();const t=d.exists&&d.data().premiumUntil;premium=!!(t&&t.toDate()>new Date())}catch(e){console.error(e)}}
+ showUser();render()});
+function showUser(){$("user").innerHTML=user?`${user.pic?`<img src="${esc(user.pic)}" referrerpolicy="no-referrer">`:""}<span>${esc(user.name)}${premium?" ⭐":""}</span><button onclick="logout()">${T("Выйти")}</button>`:`<button class="p" onclick="login()">${T("Войти через Google")}</button>`}
+// --- Сохранение форм ---
+const FIELDS=[...document.querySelectorAll("section input[id],section textarea[id]:not(#ltext),section select[id]")];
+function saveForm(){const o={_cur:cur};FIELDS.forEach(e=>o[e.id]=e.tagName=="SELECT"?e.selectedIndex:e.value);try{localStorage.setItem("form",JSON.stringify(o))}catch(e){}}
+function loadForm(){try{const o=JSON.parse(localStorage.getItem("form")||"{}");FIELDS.forEach(e=>{if(o[e.id]==null)return;if(e.tagName=="SELECT")e.selectedIndex=o[e.id];else e.value=o[e.id]});if(o._cur)cur=o._cur}catch(e){}}
+window.onload=()=>{loadForm();setUI(ui)};
+addEventListener("afterprint",()=>document.body.classList.remove("pp"));
+
+// --- Резюме ---
+const L={ru:["О себе","Опыт работы","Образование","Навыки","г.р.","лет","Опыт","Языки","Зарплата"],
+uz:["O'zim haqimda","Ish tajribasi","Ta'lim","Ko'nikmalar","y.t.","yosh","Tajriba","Tillar","Maosh"],
+en:["About","Experience","Education","Skills","born","y.o.","Experience","Languages","Salary"]};
+function render(){const t=L[v("lang")||"ru"],y=+v("year"),age=y?new Date().getFullYear()-y:"";
+ const meta=[y&&`${y} ${t[4]}, ${age} ${t[5]}`,v("exp")&&`${t[6]}: ${v("exp")}`,v("langs")&&`${t[7]}: ${v("langs")}`,v("sal")&&`${t[8]}: ${v("sal")}`].filter(Boolean).join(" · ");
+ const sec=(h,b)=>b?`<div class="s">${h}</div>${b}`:"";
+ $("cv").innerHTML=(premium?"":'<div class="wm">RESUME APP · FREE</div>')+`<h2>${esc(v("name"))}</h2><div style="color:#666;font-size:19px">${esc(v("pos"))}</div>
+ <div style="color:#777">${esc([v("mail"),v("tel"),v("city")].filter(Boolean).join(" · "))}</div><div style="color:#444;margin-top:6px">${esc(meta)}</div>`+
+ sec(t[0],esc(v("about")))+sec(t[1],v("job")&&`<b>${esc(v("job"))}</b> <span style="float:right;color:#888">${esc(v("per"))}</span><br>${esc(v("duty")).replace(/\n/g,"<br>")}`)+sec(t[2],esc(v("edu")))+sec(t[3],esc(v("skills")));
+ // письмо
+ const uz=ui=="uz",nm=v("lname")||(uz?"[ism]":"[имя]"),vc=v("vac")||(uz?"[vakansiya]":"[вакансия]");
+ $("ltext").value=uz?`Assalomu alaykum${v("hr")?", "+v("hr"):""}!\n\nMening ismim ${nm}. ${v("comp")?v("comp")+" kompaniyasidagi ":""}«${vc}» vakansiyasiga ariza bermoqchiman.\n\n${v("lexp")?v("lexp")+"\n\n":""}${v("lval")?v("lval")+"\n\n":""}Suhbatda batafsil gaplashishdan mamnun bo'laman. Rezyume ilova qilingan.\n\nHurmat bilan,\n${nm}${v("lcon")?"\n"+v("lcon"):""}`
+ :`${v("hr")?"Здравствуйте, "+v("hr")+"!":"Здравствуйте!"}\n\nМеня зовут ${nm}, и я хочу откликнуться на вакансию «${vc}»${v("comp")?" в компании "+v("comp"):""}.\n\n${v("lexp")?v("lexp")+"\n\n":""}${v("lval")?v("lval")+"\n\n":""}Буду рад обсудить детали на собеседовании. Резюме во вложении.\n\nС уважением,\n${nm}${v("lcon")?"\n"+v("lcon"):""}`;
+ $("tp").innerHTML=`<div style="font-size:13px">${esc(v("min"))}<br>${esc(v("uni"))}<br>${esc(v("fac"))}</div>
+ <div><div style="font-size:26px;font-weight:700">${esc(v("wtype"))}</div>${v("disc")?`<p>${uz?`«${esc(v("disc"))}» fanidan`:`по дисциплине «${esc(v("disc"))}»`}</p>`:""}<p style="font-size:18px">${uz?"Mavzu":"на тему"}: «${esc(v("topic"))}»</p></div>
+ <div style="text-align:right">${v("st")?`${uz?"Bajardi":"Выполнил(а)"}: ${esc(v("st"))}<br>`:""}${v("grp")?`${uz?"Guruh":"Группа"}: ${esc(v("grp"))}<br>`:""}${v("chk")?`${uz?"Tekshirdi":"Проверил"}: ${esc(v("chk"))}`:""}</div><div>${esc(v("tcity"))} — ${esc(v("tyear"))}</div>`;
+ const toc=v("toc").split("\n").filter(Boolean).map(l=>{const[a,b=""]=l.split("|");return`<div style="display:flex;gap:6px"><span>${esc(a.trim())}</span><span style="flex:1;border-bottom:1px dotted #999"></span><span>${esc(b.trim())}</span></div>`}).join("");
+ $("tocp").style.display=toc?"block":"none";$("tocp").innerHTML=`<h3 style="text-align:center">${ui=="uz"?"MUNDARIJA":"ОГЛАВЛЕНИЕ"}</h3>`+toc}
+document.addEventListener("input",()=>{render();saveForm()});document.addEventListener("change",()=>{render();saveForm()});
+function fromCV(){$("lname").value=v("name");$("lexp").value=v("about");$("lcon").value=v("tel")||v("mail");render()}
+
+// --- Бесплатный перевод (MyMemory API, без ключа) ---
+let cur="ru";
+async function tr(text,from,to){if(!text)return text;
+ const parts=text.match(/[^\n]{1,450}/g)||[];const out=[];
+ for(const p of parts){const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(p)}&langpair=${from}|${to}${MYMEMORY_EMAIL?"&de="+MYMEMORY_EMAIL:""}`);
+  const j=await r.json();if(j.responseStatus!=200)throw new Error(j.responseDetails);const d=document.createElement("textarea");d.innerHTML=j.responseData.translatedText;out.push(d.value)}return out.join("\n")}
+async function translateCV(){const to=v("lang");if(to==cur)return alert("Выберите другой язык");
+ $("tbtn").textContent=T("Перевожу…");
+ try{for(const id of["pos","city","langs","sal","about","job","duty","edu","skills"])$(id).value=await tr(v(id),cur,to);cur=to;render();saveForm()}
+ catch(e){alert("Перевод не удался: проверьте интернет или лимит")}$("tbtn").textContent=T("Перевести резюме")}
+
+// --- Скачивание ---
+function save(data,fn,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=fn;a.click()}
+function dl(k){if(!user)return alert("Сначала войдите через Google");
+ if(k=="pdf"){document.body.classList.add("pp");return print()}
+ save(`<html><meta charset="utf-8"><body style="font-family:Arial">${$("cv").innerHTML}</body></html>`,(v("name")||"resume")+".doc","application/msword")}
+
+// --- Язык интерфейса RU / UZ ---
+let ui=localStorage.getItem("ui")||"ru";
+const UZ={"Документы для работы и учёбы":"Ish va o'qish uchun hujjatlar","Резюме, сопроводительные письма и титульные листы по требованиям вуза.":"Rezyume, kuzatuv xatlari va OTM talablariga mos titul varaqlari.",
+"Резюме":"Rezyume","PDF и Word, три языка, перевод в один клик. Возраст считается сам.":"PDF va Word, uch til, bir bosishda tarjima. Yosh avtomatik hisoblanadi.",
+"Сопроводительное письмо":"Kuzatuv xati","Письмо под вакансию. Данные берутся из резюме.":"Vakansiyaga mos xat. Ma'lumotlar rezyumedan olinadi.",
+"Студенческие работы":"Talabalar ishlari","Титульный лист и оглавление для реферата, курсовой, диплома.":"Referat, kurs ishi va diplom uchun titul varaq va mundarija.",
+"Premium — без водяного знака":"Premium — suv belgisisiz","Оплата переводом, затем отправьте чек в Telegram.":"Pul o'tkazib to'lang, so'ng chekni Telegramga yuboring.",
+"15 дней":"15 kun","30 дней":"30 kun","3 месяца":"3 oy","1 год":"1 yil","Купить":"Sotib olish",
+"Скачать PDF":"PDF yuklab olish","Скачать Word":"Word yuklab olish","Войдите через Google, чтобы скачать. Бесплатно — с водяным знаком.":"Yuklab olish uchun Google orqali kiring. Bepul — suv belgisi bilan.",
+"Язык и перевод":"Til va tarjima","Перевести резюме":"Rezyumeni tarjima qilish","Перевожу…":"Tarjima qilinmoqda…","Контакты":"Kontaktlar","Имя и фамилия":"Ism va familiya","Должность":"Lavozim","Телефон":"Telefon","Город":"Shahar",
+"Личные данные":"Shaxsiy ma'lumotlar","Год рождения":"Tug'ilgan yil","Стаж, лет":"Ish staji, yil","Языки":"Tillar","Зарплата":"Maosh","О себе":"O'zim haqimda","Опыт":"Tajriba",
+"Должность — компания":"Lavozim — kompaniya","Период":"Davr","Достижения, каждое с новой строки":"Yutuqlar, har biri yangi qatordan","Образование":"Ta'lim",
+"Учебное заведение, специальность, период":"O'quv muassasasi, mutaxassislik, davr","Навыки":"Ko'nikmalar","Взять данные из резюме":"Ma'lumotlarni rezyumedan olish",
+"Ваше имя":"Ismingiz","Вакансия":"Vakansiya","Компания":"Kompaniya","Имя рекрутера (если знаете)":"Rekruter ismi (bilsangiz)","Коротко о вашем опыте":"Tajribangiz haqida qisqacha",
+"Чем вы полезны компании":"Kompaniyaga qanday foyda keltirasiz","Телефон или email":"Telefon yoki email","Скопировать":"Nusxalash","Скачать .txt":".txt yuklab olish",
+"РЕФЕРАТ":"REFERAT","КУРСОВАЯ РАБОТА":"KURS ISHI","ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА":"BITIRUV MALAKAVIY ISHI","Университет":"Universitet","Факультет, кафедра":"Fakultet, kafedra",
+"Дисциплина":"Fan","Тема работы":"Ish mavzusi","Студент (ФИО)":"Talaba (F.I.Sh.)","Группа":"Guruh","Проверил (ФИО, должность)":"Tekshirdi (F.I.Sh., lavozim)",
+"Оглавление: раздел | страница, например: Введение | 3":"Mundarija: bo'lim | sahifa, masalan: Kirish | 3","Печать / PDF":"Chop etish / PDF",
+"Главная":"Bosh sahifa","Письмо":"Xat","Студентам":"Talabalarga","Выйти":"Chiqish","6 месяцев":"6 oy","Войти через Google":"Google orqali kirish","Тексты для перевода отправляются в сервис MyMemory.":"Tarjima uchun matnlar MyMemory xizmatiga yuboriladi.","Выберите другой язык":"Boshqa tilni tanlang",
+"Перевод не удался: проверьте интернет или лимит":"Tarjima amalga oshmadi: internet yoki limitni tekshiring","Сначала войдите через Google":"Avval Google orqali kiring"};
+const T=s=>ui=="uz"?(UZ[s]||s):s;
+const _alert=window.alert.bind(window);window.alert=m=>_alert(T(m));
+const MIN_RU="МИНИСТЕРСТВО ВЫСШЕГО ОБРАЗОВАНИЯ, НАУКИ И ИННОВАЦИЙ РЕСПУБЛИКИ УЗБЕКИСТАН",MIN_UZ="O'ZBEKISTON RESPUBLIKASI OLIY TA'LIM, FAN VA INNOVATSIYALAR VAZIRLIGI";
+function setUI(l){ui=l;localStorage.setItem("ui",l);document.documentElement.lang=l;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style,.paper,textarea,#lbtn,#user")?2:1});
+ let n;while(n=w.nextNode()){if(n._ru==null)n._ru=n.nodeValue;const t=n._ru.trim();if(!t)continue;
+  n.nodeValue=l=="uz"?n._ru.replace(t,UZ[t]||t.replace(/сум/g,"so'm")):n._ru}
+ document.querySelectorAll("[placeholder]").forEach(e=>{if(e._ru==null)e._ru=e.placeholder;e.placeholder=T(e._ru)});
+ if([MIN_RU,MIN_UZ].includes(v("min")))$("min").value=l=="uz"?MIN_UZ:MIN_RU;
+ $("lbtn").textContent=l=="uz"?"Русский":"O'zbekcha";showUser();render()}
+</script></body></html>
