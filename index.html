@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Документы для работы и учёбы</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <style>
 :root{--bg:#07070f;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--tx:#eef0ff;--mut:#9aa0bf;--acc:#3b82f6}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(600px 400px at 10% 5%,#2b3f6e,transparent),radial-gradient(600px 400px at 95% 20%,#5a3460,transparent),var(--bg);min-height:100vh;padding:16px 16px 110px}
@@ -180,7 +180,7 @@ async function translateCV(){const to=v("lang");if(to==cur)return alert("Выб�
  catch(e){alert("Перевод не удался: проверьте интернет или лимит")}$("tbtn").textContent=T("Перевести резюме")}
 
 // --- Скачивание ---
-function save(data,fn,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=fn;a.click()}
+function save(data,fn,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
 // --- Списки работы/учёбы, фото ---
 function sync(e){const d=e.target.dataset;if(d.k=="j")jobs[d.i][d.f]=e.target.value;else if(d.k=="e")edus[d.i]=e.target.value}
 function drawLists(){
@@ -241,7 +241,7 @@ const CV=[
 ["PDF → JPG","application/pdf",0,fs=>pdfImgs(fs,"jpg")],
 ["PDF → PNG","application/pdf",0,fs=>pdfImgs(fs,"png")],
 ["Word (.docx) → PDF",".docx",0,async fs=>{const r=await mammoth.convertToHtml({arrayBuffer:await fs[0].arrayBuffer()}),box=document.createElement("div");
-  box.style.cssText="position:fixed;left:-10000px;top:0;width:170mm;background:#fff;color:#000;font:12pt 'Times New Roman',serif";box.innerHTML="<style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}img{max-width:100%}</style>"+r.value;document.body.appendChild(box);
+  box.style.cssText="width:170mm;background:#fff;color:#000;font:12pt 'Times New Roman',serif";box.innerHTML="<style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}img{max-width:100%}</style>"+r.value;
   try{const b=await html2pdf().set({margin:20,image:{type:"jpeg",quality:.98},html2canvas:{scale:2},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"]}}).from(box).outputPdf("blob");
    return[await PB(await PDFLib.PDFDocument.load(await b.arrayBuffer())),"document.pdf"]}finally{box.remove()}}],
 ["PDF → Word (.docx)","application/pdf",0,async fs=>{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -273,10 +273,10 @@ function renderDoc(){convUI();const d=DT[$("dtype").selectedIndex],ids=["dto","d
 // --- Скачивание: настоящий PDF и DOCX ---
 async function mkPdf(s,fn){
  const C=s=="resume"?{w:210,m:0}:s=="docs"?{w:170,m:20}:{w:165,m:[20,30,20,15]},ids=s=="resume"?["cv"]:s=="docs"?["dp"]:["tp","tocp"];
- const box=document.createElement("div");box.style.cssText=`position:fixed;left:-10000px;top:0;width:${C.w}mm;background:#fff`;
+ const box=document.createElement("div");box.style.cssText=`width:${C.w}mm;background:#fff`;
  ids.forEach((id,i)=>{const e=$(id);if(e.style.display=="none")return;const c=e.cloneNode(true);c.removeAttribute("id");
   c.style.cssText+=";margin:0;border-radius:0;"+(s=="resume"?"":"padding:0;")+(s=="student"&&i==0?"min-height:250mm;page-break-after:always;":"");box.appendChild(c)});
- document.body.appendChild(box);
+ 
  try{await html2pdf().set({margin:C.m,filename:fn+".pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"]}}).from(box).save()}finally{box.remove()}}
 async function mkDocx(s,fn){
  const D=docx,A=D.AlignmentType,P=(t,o={},r={})=>new D.Paragraph({children:[new D.TextRun({text:t,...r})],...o});
@@ -301,7 +301,7 @@ async function mkDocx(s,fn){
  const bl=await D.Packer.toBlob(doc);save(bl,fn+".docx",bl.type)}
 async function dl(k){if(!user)return alert("Сначала войдите через Google");
  const s=document.querySelector("section.on").id,fn=s=="resume"?(v("name")||"resume"):s=="docs"?"document":"titul";
- try{if(k=="pdf")await mkPdf(s,fn);else await mkDocx(s,fn)}catch(e){console.error(e);alert("Не удалось создать файл")}}
+ try{if(k=="pdf")await mkPdf(s,fn);else await mkDocx(s,fn)}catch(e){console.error(e);alert("Не удалось создать файл: "+(e.message||e))}}
 
 
 // --- Язык интерфейса RU / UZ ---
