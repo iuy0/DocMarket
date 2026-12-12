@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Документы для работы и учёбы</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
 <style>
 :root{--bg:#07070f;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--tx:#eef0ff;--mut:#9aa0bf;--acc:#3b82f6}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(600px 400px at 10% 5%,#2b3f6e,transparent),radial-gradient(600px 400px at 95% 20%,#5a3460,transparent),var(--bg);min-height:100vh;padding:16px 16px 110px}
@@ -19,10 +20,16 @@ label{display:block;color:var(--mut);font-weight:600;margin-top:14px}
 .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 40px sans-serif;color:rgba(0,0,0,.08);transform:rotate(-30deg);pointer-events:none}
 .title{font-family:"Times New Roman",serif;text-align:center;min-height:700px;display:flex;flex-direction:column;justify-content:space-between}
 nav{position:fixed;left:12px;right:12px;bottom:14px;max-width:880px;margin:auto;display:flex;justify-content:space-around;padding:16px;border-radius:999px;background:rgba(120,125,150,.35);border:1px solid var(--line);backdrop-filter:blur(20px)}
-nav a{color:#fff;font-weight:600;text-decoration:none}nav a.on{color:#9cc2ff}
+nav{gap:0;padding:8px 4px;border-radius:26px}nav a{color:#fff;font-weight:600;text-decoration:none;font-size:10px;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;white-space:nowrap}nav a i{font-style:normal;font-size:21px;line-height:1}nav a.on{color:#9cc2ff}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price div{text-align:center;border:1px solid var(--line);border-radius:22px;padding:16px}.price b{display:block;font-size:22px;margin:6px 0}
 #user{display:flex;align-items:center;gap:10px;justify-content:flex-end}#user img{width:34px;border-radius:50%}
 section{display:none}section.on{display:block}
+.hd .pos{color:#666;font-size:19px}.hd .ct{color:#777}.hd .mt{color:#444;margin-top:6px}
+.ph{float:right;width:96px;height:96px;border-radius:50%;object-fit:cover;margin-left:14px}
+.t2 .hd{background:#1e3a8a;margin:-34px -34px 8px;padding:28px 34px;overflow:hidden}.t2 .hd h2,.t2 .hd .pos,.t2 .hd .ct,.t2 .hd .mt{color:#fff}.t2 .s{color:#1e3a8a;border-color:#1e3a8a}
+.t3{font-family:Georgia,serif}.t3 .hd{text-align:center}.t3 .ph{float:none;display:block;margin:0 auto 10px}.t3 .s{color:#111;text-transform:uppercase;letter-spacing:2px;font-size:12px;border-bottom:1px solid #111}
+.req{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.5}
+#tp,#tocp{font-size:14pt;line-height:1.5}
 @media print{body:not(.pp) .paper{display:none!important}body:not(.pp)::after{content:"Скачивание — через кнопку на сайте";display:block;padding:40px;color:#000}body{background:#fff;padding:0}body>*:not(.wrap),nav,.np,.card{display:none!important}section.on .paper{display:block!important;border-radius:0;margin:0}}
 </style></head><body><div class="wrap">
 <div class="np" style="display:flex;justify-content:space-between;align-items:center"><button id="lbtn" onclick="setUI(ui=='ru'?'uz':'ru')">O'zbekcha</button><div id="user"><div id="gbtn"></div></div></div>
@@ -33,6 +40,8 @@ section{display:none}section.on{display:block}
 <div class="card" onclick="go('resume')"><h3>Резюме</h3><p>PDF и Word, три языка, перевод в один клик. Возраст считается сам.</p></div>
 <div class="card" onclick="go('letter')"><h3>Сопроводительное письмо</h3><p>Письмо под вакансию. Данные берутся из резюме.</p></div>
 <div class="card" onclick="go('student')"><h3>Студенческие работы</h3><p>Титульный лист и оглавление для реферата, курсовой, диплома.</p></div>
+<div class="card" onclick="go('docs')"><h3>Документы</h3><p>Заявление, объяснительная, доверенность, расписка, характеристика, договор аренды.</p></div>
+<div class="card" onclick="go('conv')"><h3>Конвертер файлов</h3><p>JPG, PNG, PDF, Word, презентации: превращайте файлы друг в друга.</p></div>
 <div class="card"><h3>Premium — без водяного знака</h3><p>Оплата переводом, затем отправьте чек в Telegram.</p><br>
 <div class="price"><div>15 дней<b>35 000 сум</b><button class="p" onclick="buy('15 дней')">Купить</button></div>
 <div>30 дней<b>60 000 сум</b><button class="p" onclick="buy('30 дней')">Купить</button></div>
@@ -46,6 +55,7 @@ section{display:none}section.on{display:block}
 <div class="card np">
 <button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
 <p style="font-size:14px;color:var(--mut)">Войдите через Google, чтобы скачать. Бесплатно — с водяным знаком.</p>
+<label>Шаблон и фото</label><div class="row"><select id="tpl"><option>Классика</option><option>Современный</option><option>Минимализм</option></select><input type="file" id="photo" accept="image/*"></div>
 <label>Язык и перевод</label>
 <div class="row"><select id="lang"><option value="ru">Русский</option><option value="uz">O'zbek</option><option value="en">English</option></select>
 <button id="tbtn" onclick="translateCV()">Перевести резюме</button></div>
@@ -58,8 +68,8 @@ section{display:none}section.on{display:block}
 <div class="row"><input id="year" type="number" placeholder="Год рождения"><input id="exp" type="number" placeholder="Стаж, лет"></div>
 <div class="row"><input id="langs" placeholder="Языки"><input id="sal" placeholder="Зарплата"></div>
 <label>О себе</label><textarea id="about"></textarea>
-<label>Опыт</label><input id="job" placeholder="Должность — компания"><input id="per" placeholder="Период"><textarea id="duty" placeholder="Достижения, каждое с новой строки"></textarea>
-<label>Образование</label><input id="edu" placeholder="Учебное заведение, специальность, период">
+<label>Опыт</label><div id="jobs"></div><button onclick="addJob()">+ Место работы</button>
+<label>Образование</label><div id="edus"></div><button onclick="addEdu()">+ Учёба</button>
 <label>Навыки</label><textarea id="skills"></textarea>
 </div>
 <div class="paper" id="cv"></div>
@@ -80,7 +90,7 @@ section{display:none}section.on{display:block}
 <section id="student">
 <h1>Студенческие работы</h1>
 <div class="card np">
-<select id="wtype"><option>РЕФЕРАТ</option><option>КУРСОВАЯ РАБОТА</option><option>МУСТАҚИЛ ИШ</option><option>ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА</option></select>
+<select id="wtype"><option>РЕФЕРАТ</option><option>КУРСОВАЯ РАБОТА</option><option>САМОСТОЯТЕЛЬНАЯ РАБОТА</option><option>ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА</option></select>
 <input id="min" value="МИНИСТЕРСТВО ВЫСШЕГО ОБРАЗОВАНИЯ, НАУКИ И ИННОВАЦИЙ РЕСПУБЛИКИ УЗБЕКИСТАН">
 <input id="uni" placeholder="Университет"><input id="fac" placeholder="Факультет, кафедра"><input id="disc" placeholder="Дисциплина">
 <textarea id="topic" placeholder="Тема работы"></textarea>
@@ -88,13 +98,22 @@ section{display:none}section.on{display:block}
 <input id="chk" placeholder="Проверил (ФИО, должность)">
 <div class="row"><input id="tcity" value="Ташкент"><input id="tyear" value="2026"></div>
 <textarea id="toc" placeholder="Оглавление: раздел | страница, например: Введение | 3"></textarea>
-<button class="p" onclick="dl('pdf')">Печать / PDF</button>
+<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<div class="req">Оформление (типичные требования вузов, уточните у кафедры): шрифт Times New Roman 14 пт, интервал 1,5, поля: левое 30 мм, правое 15 мм, верх и низ по 20 мм, абзацный отступ 1,25 см, нумерация страниц внизу по центру (на титульном листе не ставится), список литературы в конце. PDF и Word формируются с этими полями.</div>
 </div>
 <div class="paper title" id="tp"></div><div class="paper" id="tocp" style="font-family:'Times New Roman',serif"></div>
 </section>
+<section id="docs"><h1>Документы</h1>
+<div class="card np"><select id="dtype"><option>Заявление</option><option>Объяснительная</option><option>Доверенность</option><option>Расписка</option><option>Характеристика</option><option>Договор аренды</option></select>
+<input id="dto"><input id="dfio"><input id="dpass"><input id="dother"><input id="dsum"><textarea id="dtext"></textarea>
+<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<p style="font-size:13px;color:var(--mut)">Образцы документов. Для важных договоров проверьте текст у юриста.</p></div>
+<div class="paper" id="dp" style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5"></div></section>
+<section id="conv"><h1>Конвертер файлов</h1><div class="card np"><select id="ctype"></select><input type="file" id="cfile"><input id="cpages" placeholder="Страницы, например: 1-3,5"><textarea id="ctext" style="min-height:200px" placeholder="Слайды разделяйте пустой строкой. Первая строка — заголовок, остальные — пункты."></textarea>
+<button class="p" onclick="runConv()">Конвертировать</button><p id="cst" style="color:var(--mut)"></p><p style="font-size:13px;color:var(--mut)">Файлы обрабатываются на вашем устройстве и никуда не отправляются. Word ↔ PDF — с простым форматированием.</p></div></section>
 </div>
 
-<nav><a href="#" onclick="go('home')">Главная</a><a href="#" onclick="go('resume')">Резюме</a><a href="#" onclick="go('letter')">Письмо</a><a href="#" onclick="go('student')">Студентам</a></nav>
+<nav><a href="#" onclick="go('home')"><i>🏠</i><span>Главная</span></a><a href="#" onclick="go('resume')"><i>📄</i><span>Резюме</span></a><a href="#" onclick="go('letter')"><i>✉️</i><span>Письмо</span></a><a href="#" onclick="go('student')"><i>🎓</i><span>Студентам</span></a><a href="#" onclick="go('docs')"><i>📑</i><span>Документы</span></a><a href="#" onclick="go('conv')"><i>🔄</i><span>Файлы</span></a></nav>
 
 <script>
 // ===== НАСТРОЙКИ =====
@@ -103,8 +122,8 @@ const TELEGRAM = "WaitAhaha";       // ваш Telegram без @
 const MYMEMORY_EMAIL = "";              // ваш email -> лимит перевода 50 000 символов/день
 // =====================
 const $=id=>document.getElementById(id), v=id=>($(id).value||"").trim(), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user=null, premium=false;
-function go(s){document.querySelectorAll("section").forEach(e=>e.classList.toggle("on",e.id==s));const i=["home","resume","letter","student"].indexOf(s);document.querySelectorAll("nav a").forEach((a,j)=>a.classList.toggle("on",j==i));scrollTo(0,0)}
+let user=null, premium=false, photo="", jobs=[{job:"",per:"",duty:""}], edus=[""];
+function go(s){document.querySelectorAll("section").forEach(e=>e.classList.toggle("on",e.id==s));const i=["home","resume","letter","student","docs","conv"].indexOf(s);document.querySelectorAll("nav a").forEach((a,j)=>a.classList.toggle("on",j==i));scrollTo(0,0)}
 function buy(p){if(!user)return alert("Сначала войдите через Google");open(`https://t.me/${TELEGRAM}?text=`+encodeURIComponent(`Хочу Premium: ${p}. Мой аккаунт: ${user.email} / ID: ${auth.currentUser.uid}`))}
 
 // --- Вход через Firebase (Google) + Premium из Firestore ---
@@ -117,10 +136,10 @@ if(auth)auth.onAuthStateChanged(async u=>{user=u?{name:u.displayName||u.email,em
  showUser();render()});
 function showUser(){$("user").innerHTML=user?`${user.pic?`<img src="${esc(user.pic)}" referrerpolicy="no-referrer">`:""}<span>${esc(user.name)}${premium?" ⭐":""}</span><button onclick="logout()">${T("Выйти")}</button>`:`<button class="p" onclick="login()">${T("Войти через Google")}</button>`}
 // --- Сохранение форм ---
-const FIELDS=[...document.querySelectorAll("section input[id],section textarea[id]:not(#ltext),section select[id]")];
-function saveForm(){const o={_cur:cur};FIELDS.forEach(e=>o[e.id]=e.tagName=="SELECT"?e.selectedIndex:e.value);try{localStorage.setItem("form",JSON.stringify(o))}catch(e){}}
-function loadForm(){try{const o=JSON.parse(localStorage.getItem("form")||"{}");FIELDS.forEach(e=>{if(o[e.id]==null)return;if(e.tagName=="SELECT")e.selectedIndex=o[e.id];else e.value=o[e.id]});if(o._cur)cur=o._cur}catch(e){}}
-window.onload=()=>{loadForm();setUI(ui)};
+const FIELDS=[...document.querySelectorAll("section input[id]:not([type=file]),section textarea[id]:not(#ltext),section select[id]")];
+function saveForm(){const o={_cur:cur,_jobs:jobs,_edus:edus};FIELDS.forEach(e=>o[e.id]=e.tagName=="SELECT"?e.selectedIndex:e.value);try{localStorage.setItem("form",JSON.stringify(o))}catch(e){}}
+function loadForm(){try{const o=JSON.parse(localStorage.getItem("form")||"{}");FIELDS.forEach(e=>{if(o[e.id]==null)return;if(e.tagName=="SELECT")e.selectedIndex=o[e.id];else e.value=o[e.id]});if(o._cur)cur=o._cur;if(o._jobs&&o._jobs.length)jobs=o._jobs;if(o._edus&&o._edus.length)edus=o._edus}catch(e){}}
+window.onload=()=>{loadForm();drawLists()};
 addEventListener("afterprint",()=>document.body.classList.remove("pp"));
 
 // --- Резюме ---
@@ -129,20 +148,21 @@ uz:["O'zim haqimda","Ish tajribasi","Ta'lim","Ko'nikmalar","y.t.","yosh","Tajrib
 en:["About","Experience","Education","Skills","born","y.o.","Experience","Languages","Salary"]};
 function render(){const t=L[v("lang")||"ru"],y=+v("year"),age=y?new Date().getFullYear()-y:"";
  const meta=[y&&`${y} ${t[4]}, ${age} ${t[5]}`,v("exp")&&`${t[6]}: ${v("exp")}`,v("langs")&&`${t[7]}: ${v("langs")}`,v("sal")&&`${t[8]}: ${v("sal")}`].filter(Boolean).join(" · ");
- const sec=(h,b)=>b?`<div class="s">${h}</div>${b}`:"";
- $("cv").innerHTML=(premium?"":'<div class="wm">RESUME APP · FREE</div>')+`<h2>${esc(v("name"))}</h2><div style="color:#666;font-size:19px">${esc(v("pos"))}</div>
- <div style="color:#777">${esc([v("mail"),v("tel"),v("city")].filter(Boolean).join(" · "))}</div><div style="color:#444;margin-top:6px">${esc(meta)}</div>`+
- sec(t[0],esc(v("about")))+sec(t[1],v("job")&&`<b>${esc(v("job"))}</b> <span style="float:right;color:#888">${esc(v("per"))}</span><br>${esc(v("duty")).replace(/\n/g,"<br>")}`)+sec(t[2],esc(v("edu")))+sec(t[3],esc(v("skills")));
+ const sec=(h,b)=>b?`<div class="s">${h}</div>${b}`:"";window._meta=meta;
+ const jh=jobs.filter(j=>j.job||j.duty).map(j=>`<div style="margin-bottom:10px"><b>${esc(j.job)}</b> <span style="float:right;color:#888">${esc(j.per)}</span><br>${esc(j.duty).replace(/\n/g,"<br>")}</div>`).join(""),eh=edus.filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join("");
+ $("cv").className="paper t"+($("tpl").selectedIndex+1);
+ $("cv").innerHTML=(premium?"":'<div class="wm">RESUME APP · FREE</div>')+`<div class="hd">${photo?`<img class="ph" src="${photo}">`:""}<h2>${esc(v("name"))}</h2><div class="pos">${esc(v("pos"))}</div><div class="ct">${esc([v("mail"),v("tel"),v("city")].filter(Boolean).join(" · "))}</div><div class="mt">${esc(meta)}</div></div>`+sec(t[0],esc(v("about")))+sec(t[1],jh)+sec(t[2],eh)+sec(t[3],esc(v("skills")));
+ renderDoc();
  // письмо
  const uz=ui=="uz",nm=v("lname")||(uz?"[ism]":"[имя]"),vc=v("vac")||(uz?"[vakansiya]":"[вакансия]");
  $("ltext").value=uz?`Assalomu alaykum${v("hr")?", "+v("hr"):""}!\n\nMening ismim ${nm}. ${v("comp")?v("comp")+" kompaniyasidagi ":""}«${vc}» vakansiyasiga ariza bermoqchiman.\n\n${v("lexp")?v("lexp")+"\n\n":""}${v("lval")?v("lval")+"\n\n":""}Suhbatda batafsil gaplashishdan mamnun bo'laman. Rezyume ilova qilingan.\n\nHurmat bilan,\n${nm}${v("lcon")?"\n"+v("lcon"):""}`
  :`${v("hr")?"Здравствуйте, "+v("hr")+"!":"Здравствуйте!"}\n\nМеня зовут ${nm}, и я хочу откликнуться на вакансию «${vc}»${v("comp")?" в компании "+v("comp"):""}.\n\n${v("lexp")?v("lexp")+"\n\n":""}${v("lval")?v("lval")+"\n\n":""}Буду рад обсудить детали на собеседовании. Резюме во вложении.\n\nС уважением,\n${nm}${v("lcon")?"\n"+v("lcon"):""}`;
- $("tp").innerHTML=`<div style="font-size:13px">${esc(v("min"))}<br>${esc(v("uni"))}<br>${esc(v("fac"))}</div>
- <div><div style="font-size:26px;font-weight:700">${esc(v("wtype"))}</div>${v("disc")?`<p>${uz?`«${esc(v("disc"))}» fanidan`:`по дисциплине «${esc(v("disc"))}»`}</p>`:""}<p style="font-size:18px">${uz?"Mavzu":"на тему"}: «${esc(v("topic"))}»</p></div>
+ $("tp").innerHTML=`<div>${esc(v("min"))}<br>${esc(v("uni"))}<br>${esc(v("fac"))}</div>
+ <div><div style="font-size:16pt;font-weight:700">${esc(v("wtype"))}</div>${v("disc")?`<p>${uz?`«${esc(v("disc"))}» fanidan`:`по дисциплине «${esc(v("disc"))}»`}</p>`:""}<p>${uz?"Mavzu":"на тему"}: «${esc(v("topic"))}»</p></div>
  <div style="text-align:right">${v("st")?`${uz?"Bajardi":"Выполнил(а)"}: ${esc(v("st"))}<br>`:""}${v("grp")?`${uz?"Guruh":"Группа"}: ${esc(v("grp"))}<br>`:""}${v("chk")?`${uz?"Tekshirdi":"Проверил"}: ${esc(v("chk"))}`:""}</div><div>${esc(v("tcity"))} — ${esc(v("tyear"))}</div>`;
  const toc=v("toc").split("\n").filter(Boolean).map(l=>{const[a,b=""]=l.split("|");return`<div style="display:flex;gap:6px"><span>${esc(a.trim())}</span><span style="flex:1;border-bottom:1px dotted #999"></span><span>${esc(b.trim())}</span></div>`}).join("");
  $("tocp").style.display=toc?"block":"none";$("tocp").innerHTML=`<h3 style="text-align:center">${ui=="uz"?"MUNDARIJA":"ОГЛАВЛЕНИЕ"}</h3>`+toc}
-document.addEventListener("input",()=>{render();saveForm()});document.addEventListener("change",()=>{render();saveForm()});
+document.addEventListener("input",e=>{sync(e);render();saveForm()});document.addEventListener("change",()=>{render();saveForm()});
 function fromCV(){$("lname").value=v("name");$("lexp").value=v("about");$("lcon").value=v("tel")||v("mail");render()}
 
 // --- Бесплатный перевод (MyMemory API, без ключа) ---
@@ -153,14 +173,136 @@ async function tr(text,from,to){if(!text)return text;
   const j=await r.json();if(j.responseStatus!=200)throw new Error(j.responseDetails);const d=document.createElement("textarea");d.innerHTML=j.responseData.translatedText;out.push(d.value)}return out.join("\n")}
 async function translateCV(){const to=v("lang");if(to==cur)return alert("Выберите другой язык");
  $("tbtn").textContent=T("Перевожу…");
- try{for(const id of["pos","city","langs","sal","about","job","duty","edu","skills"])$(id).value=await tr(v(id),cur,to);cur=to;render();saveForm()}
+ try{for(const id of["pos","city","langs","sal","about","skills"])$(id).value=await tr(v(id),cur,to);
+ for(const j of jobs){j.job=await tr(j.job,cur,to);j.duty=await tr(j.duty,cur,to)}
+ for(let i=0;i<edus.length;i++)edus[i]=await tr(edus[i],cur,to);
+ cur=to;drawLists();saveForm()}
  catch(e){alert("Перевод не удался: проверьте интернет или лимит")}$("tbtn").textContent=T("Перевести резюме")}
 
 // --- Скачивание ---
 function save(data,fn,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=fn;a.click()}
-function dl(k){if(!user)return alert("Сначала войдите через Google");
- if(k=="pdf"){document.body.classList.add("pp");return print()}
- save(`<html><meta charset="utf-8"><body style="font-family:Arial">${$("cv").innerHTML}</body></html>`,(v("name")||"resume")+".doc","application/msword")}
+// --- Списки работы/учёбы, фото ---
+function sync(e){const d=e.target.dataset;if(d.k=="j")jobs[d.i][d.f]=e.target.value;else if(d.k=="e")edus[d.i]=e.target.value}
+function drawLists(){
+ $("jobs").innerHTML=jobs.map((j,i)=>`<div style="border:1px solid var(--line);border-radius:18px;padding:8px 10px;margin:6px 0"><input data-k="j" data-i="${i}" data-f="job" placeholder="Должность — компания" value="${esc(j.job)}"><input data-k="j" data-i="${i}" data-f="per" placeholder="Период" value="${esc(j.per)}"><textarea data-k="j" data-i="${i}" data-f="duty" placeholder="Достижения, каждое с новой строки">${esc(j.duty)}</textarea>${jobs.length>1?`<button onclick="delJob(${i})">Удалить</button>`:""}</div>`).join("");
+ $("edus").innerHTML=edus.map((x,i)=>`<div style="display:flex;gap:6px"><input data-k="e" data-i="${i}" placeholder="Учебное заведение, специальность, период" value="${esc(x)}">${edus.length>1?`<button onclick="delEdu(${i})">✕</button>`:""}</div>`).join("");
+ setUI(ui)}
+function addJob(){jobs.push({job:"",per:"",duty:""});drawLists();saveForm()}
+function delJob(i){jobs.splice(i,1);drawLists();render();saveForm()}
+function addEdu(){edus.push("");drawLists();saveForm()}
+function delEdu(i){edus.splice(i,1);drawLists();render();saveForm()}
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f){photo="";return render()}
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=400;
+  c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,400,400);photo=c.toDataURL("image/jpeg",.85);render()};im.src=r.result};r.readAsDataURL(f)});
+
+// --- Документы ---
+const DT=[
+["Заявление",["Кому (должность, организация)","ФИО заявителя","Адрес / паспорт","","","Суть заявления"],f=>`Кому: ${f.to}\nОт: ${f.fio}\n${f.pass}\n\n#ЗАЯВЛЕНИЕ\n\n${f.text}\n\nДата: ${f.date}\nПодпись: ____________`],
+["Объяснительная",["Кому (должность, организация)","ФИО","Должность / группа","","","Что произошло и причина"],f=>`Кому: ${f.to}\nОт: ${f.fio}, ${f.pass}\n\n#ОБЪЯСНИТЕЛЬНАЯ ЗАПИСКА\n\n${f.text}\n\nДата: ${f.date}\nПодпись: ____________`],
+["Доверенность",["","ФИО доверителя","Паспорт доверителя","ФИО представителя и паспорт","Срок действия","Полномочия (что поручаете)"],f=>`#ДОВЕРЕННОСТЬ\n\nЯ, ${f.fio}, паспорт ${f.pass}, настоящей доверенностью уполномочиваю ${f.other} ${f.text}.\n\nДоверенность выдана сроком на ${f.sum}.\n\nДата: ${f.date}\nПодпись: ____________`],
+["Расписка",["","ФИО получателя","Паспорт получателя","ФИО того, кто передал деньги","Сумма (цифрами и прописью)","Условия (например, срок возврата)"],f=>`#РАСПИСКА\n\nЯ, ${f.fio}, паспорт ${f.pass}, получил(а) от ${f.other} денежную сумму ${f.sum}.\n${f.text}\n\nДата: ${f.date}\nПодпись: ____________`],
+["Характеристика",["Куда предоставляется","ФИО","Должность / группа","","","Текст характеристики"],f=>`#ХАРАКТЕРИСТИКА\n\nна ${f.fio}, ${f.pass}\n\n${f.text}\n\nХарактеристика выдана для предоставления: ${f.to}.\n\nДата: ${f.date}\nПодпись: ____________`],
+["Договор аренды",["","ФИО арендодателя","","ФИО арендатора","Арендная плата и срок","Объект (адрес, описание)"],f=>`#ДОГОВОР АРЕНДЫ\n\nДата: ${f.date}\n\n${f.fio} (Арендодатель) и ${f.other} (Арендатор) заключили настоящий договор:\n\n1. Арендодатель передаёт Арендатору во временное пользование: ${f.text}.\n2. Арендная плата и срок: ${f.sum}.\n3. Арендатор обязуется использовать объект по назначению, вовремя вносить плату и вернуть объект в исправном состоянии.\n4. Договор может быть расторгнут по соглашению сторон или в случаях, предусмотренных законодательством.\n5. Споры решаются переговорами, а при недостижении согласия — в суде.\n\nАрендодатель: ${f.fio}  ____________\nАрендатор: ${f.other}  ____________`]];
+// --- Новые документы ---
+const SG=f=>`\n\nДата: ${f.date}\nПодпись: ____________`,ST=(t,b)=>f=>`Кому: ${f.to}\nОт: ${f.fio}, ${f.pass}\n\n#${t}\n\n${b(f)}`+SG(f),
+ H=(a,b,c,d,e,g)=>[a,b,c,d,e,g],K=["Кому","ФИО","Должность / группа","","",""];
+DT.push(
+["Заявление на отпуск",H("Кому (руководитель)","ФИО","Должность","Даты (с … по …)","Вид (ежегодный / без сохранения)","Примечание"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу предоставить мне ${f.sum} отпуск ${f.other}.\n${f.text}`)],
+["Заявление на увольнение",H("Кому (руководитель)","ФИО","Должность","Дата увольнения","","Причина"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу уволить меня с должности ${f.pass} ${f.other} по собственному желанию.\n${f.text}`)],
+["Заявление о приёме на работу",H("Кому (руководитель)","ФИО","Адрес / паспорт","Должность","Дата начала работы","Примечание"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу принять меня на должность ${f.other} с ${f.sum}.\n${f.text}`)],
+["Справка с места работы",H("Куда предоставляется","ФИО сотрудника","Должность","Организация","Зарплата за период","Дополнительно"),f=>`#СПРАВКА\n\nНастоящая справка выдана ${f.fio} в том, что он(а) работает в ${f.other} в должности ${f.pass}.\nСреднемесячная заработная плата: ${f.sum}.\n${f.text}\n\nСправка выдана для предоставления: ${f.to}.\n\nДата: ${f.date}\nРуководитель: ____________\nМ.П.`],
+["Договор оказания услуг",H("","Исполнитель (ФИО)","","Заказчик (ФИО)","Стоимость и срок","Перечень услуг"),f=>`#ДОГОВОР ОКАЗАНИЯ УСЛУГ\n\nДата: ${f.date}\n\n${f.fio} (Исполнитель) и ${f.other} (Заказчик) заключили настоящий договор:\n\n1. Исполнитель обязуется оказать услуги: ${f.text}.\n2. Стоимость и срок: ${f.sum}.\n3. Заказчик обязуется принять и оплатить услуги.\n4. Изменения вносятся по соглашению сторон в письменной форме.\n5. Споры решаются переговорами, а при недостижении согласия — в суде.\n\nИсполнитель: ${f.fio}  ____________\nЗаказчик: ${f.other}  ____________`],
+["Договор купли-продажи",H("","Продавец (ФИО)","","Покупатель (ФИО)","Цена","Предмет договора"),f=>`#ДОГОВОР КУПЛИ-ПРОДАЖИ\n\nДата: ${f.date}\n\n${f.fio} (Продавец) и ${f.other} (Покупатель) заключили настоящий договор:\n\n1. Продавец передаёт в собственность Покупателя: ${f.text}.\n2. Цена: ${f.sum}. Оплата производится при подписании договора.\n3. Продавец гарантирует, что предмет договора никому не продан, не заложен и не находится под арестом.\n4. Споры решаются переговорами, а при недостижении согласия — в суде.\n\nПродавец: ${f.fio}  ____________\nПокупатель: ${f.other}  ____________`],
+["Трудовой договор",H("","Работодатель","Должность","Работник (ФИО)","Зарплата и график","Обязанности, срок договора"),f=>`#ТРУДОВОЙ ДОГОВОР\n\nДата: ${f.date}\n\n${f.fio} (Работодатель) и ${f.other} (Работник) заключили настоящий договор:\n\n1. Работник принимается на должность: ${f.pass}.\n2. Обязанности и срок: ${f.text}.\n3. Оплата и режим работы: ${f.sum}.\n4. Стороны соблюдают Трудовой кодекс и правила внутреннего трудового распорядка.\n5. Договор может быть расторгнут в порядке, установленном законодательством.\n\nРаботодатель: ${f.fio}  ____________\nРаботник: ${f.other}  ____________`],
+["Акт выполненных работ",H("","Исполнитель","","Заказчик","Сумма","Перечень выполненных работ"),f=>`#АКТ ВЫПОЛНЕННЫХ РАБОТ\n\nДата: ${f.date}\n\nИсполнитель ${f.fio} выполнил, а Заказчик ${f.other} принял следующие работы:\n${f.text}\n\nСтоимость работ: ${f.sum}.\nСтороны претензий друг к другу не имеют.\n\nИсполнитель: ____________\nЗаказчик: ____________`],
+["Счёт на оплату",H("Плательщик","Поставщик","Реквизиты поставщика","","Сумма","Наименование услуг / товаров"),f=>`#СЧЁТ НА ОПЛАТУ\n\nДата: ${f.date}\nПоставщик: ${f.fio}\nРеквизиты: ${f.pass}\nПлательщик: ${f.to}\n\n${f.text}\n\nИтого к оплате: ${f.sum}\n\nПодпись: ____________`],
+["Накладная",H("Получатель","Отправитель","","","Общая сумма","Товары (название, кол-во, цена)"),f=>`#НАКЛАДНАЯ\n\nДата: ${f.date}\nОтправитель: ${f.fio}\nПолучатель: ${f.to}\n\n${f.text}\n\nИтого: ${f.sum}\n\nОтпустил: ____________\nПринял: ____________`],
+["Мотивационное письмо",H("Куда (вуз, программа, грант)","ФИО","","","","О себе, цели, почему вы подходите"),f=>`#МОТИВАЦИОННОЕ ПИСЬМО\n\n${f.to}\n\n${f.text}\n\nС уважением,\n${f.fio}\n\nДата: ${f.date}`],
+["Рекомендательное письмо",H("Кому адресовано","Кто рекомендует (ФИО, должность)","","Кого рекомендуют (ФИО)","","Текст рекомендации"),f=>`#РЕКОМЕНДАТЕЛЬНОЕ ПИСЬМО\n\n${f.to}\n\nЯ, ${f.fio}, рекомендую ${f.other}.\n\n${f.text}\n\nДата: ${f.date}\nПодпись: ____________`],
+["Заявление на академический отпуск",H("Ректору / декану","ФИО студента","Факультет, группа","","Срок отпуска","Причина"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу предоставить мне академический отпуск на ${f.sum} по причине: ${f.text}`)],
+["Заявление на стипендию",H("Ректору / декану","ФИО студента","Факультет, группа","","Вид стипендии","Основание (учёба, доход семьи и т.д.)"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу назначить мне стипендию: ${f.sum}.\n${f.text}`)],
+["Заявление на перевод",H("Ректору / декану","ФИО студента","Факультет, группа","Куда переводитесь","","Причина"),ST("ЗАЯВЛЕНИЕ",f=>`Прошу перевести меня: ${f.other}.\n${f.text}`)],
+["Претензия",H("Кому","От кого (ФИО)","Контакты","Договор / основание","Сумма требования","Суть претензии"),f=>`Кому: ${f.to}\nОт: ${f.fio}, ${f.pass}\n\n#ПРЕТЕНЗИЯ\n\nОснование: ${f.other}.\n${f.text}\n\nТребую в срок 10 дней удовлетворить претензию. Сумма: ${f.sum}.\nВ противном случае буду вынужден(а) обратиться в суд.`+SG(f)],
+["Жалоба",H("Кому (орган, должность)","От кого (ФИО)","Контакты","","","Суть жалобы"),ST("ЖАЛОБА",f=>`${f.text}\n\nПрошу рассмотреть жалобу и принять меры.`)]);
+DT.slice(6).forEach(d=>$("dtype").add(new Option(d[0])));
+
+// --- Конвертер ---
+const WM=async d=>{if(premium)return;const f=await d.embedFont(PDFLib.StandardFonts.HelveticaBold);d.getPages().forEach(p=>{const{width:w,height:h}=p.getSize();p.drawText("RESUME APP · FREE",{x:w*.12,y:h*.35,size:w/9,font:f,color:PDFLib.rgb(.5,.5,.5),opacity:.3,rotate:PDFLib.degrees(35)})})};
+const PB=async d=>{await WM(d);return new Blob([await d.save()],{type:"application/pdf"})};
+async function jpgBytes(f){const im=await createImageBitmap(f),c=document.createElement("canvas");c.width=im.width;c.height=im.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);return new Uint8Array(await(await new Promise(r=>c.toBlob(r,"image/jpeg",.92))).arrayBuffer())}
+async function pdfImgs(fs,t){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ const pdf=await pdfjsLib.getDocument({data:await fs[0].arrayBuffer()}).promise,z=new JSZip(),ext=t=="png"?"png":"jpg";
+ for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
+  if(!premium){x.save();x.translate(c.width/2,c.height/2);x.rotate(-.5);x.font="bold "+c.width/9+"px sans-serif";x.fillStyle="rgba(120,120,120,.3)";x.textAlign="center";x.fillText("RESUME APP · FREE",0,0);x.restore()}
+  const bl=await new Promise(r=>c.toBlob(r,t=="png"?"image/png":"image/jpeg",.92));if(pdf.numPages==1)return[bl,"page-1."+ext];z.file(`page-${i}.${ext}`,bl)}
+ return[await z.generateAsync({type:"blob"}),"pages.zip"]}
+const CV=[
+["JPG / PNG → PDF","image/*",1,async fs=>{const d=await PDFLib.PDFDocument.create();for(const f of fs){const im=await d.embedJpg(await jpgBytes(f)),p=d.addPage([595,842]),k=Math.min(555/im.width,802/im.height),w=im.width*k,h=im.height*k;p.drawImage(im,{x:(595-w)/2,y:(842-h)/2,width:w,height:h})}return[await PB(d),"images.pdf"]}],
+["PDF → JPG","application/pdf",0,fs=>pdfImgs(fs,"jpg")],
+["PDF → PNG","application/pdf",0,fs=>pdfImgs(fs,"png")],
+["Word (.docx) → PDF",".docx",0,async fs=>{const r=await mammoth.convertToHtml({arrayBuffer:await fs[0].arrayBuffer()}),box=document.createElement("div");
+  box.style.cssText="position:fixed;left:-10000px;top:0;width:170mm;background:#fff;color:#000;font:12pt 'Times New Roman',serif";box.innerHTML="<style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}img{max-width:100%}</style>"+r.value;document.body.appendChild(box);
+  try{const b=await html2pdf().set({margin:20,image:{type:"jpeg",quality:.98},html2canvas:{scale:2},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"]}}).from(box).outputPdf("blob");
+   return[await PB(await PDFLib.PDFDocument.load(await b.arrayBuffer())),"document.pdf"]}finally{box.remove()}}],
+["PDF → Word (.docx)","application/pdf",0,async fs=>{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await fs[0].arrayBuffer()}).promise,ch=[],Pa=t=>new docx.Paragraph({children:[new docx.TextRun(t)]});let n=0;
+  if(!premium)ch.push(new docx.Paragraph({children:[new docx.TextRun({text:"RESUME APP · FREE",color:"999999"})]}));
+  for(let i=1;i<=pdf.numPages;i++){const tc=await(await pdf.getPage(i)).getTextContent(),rows={};tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push(it)});
+   Object.keys(rows).map(Number).sort((a,b)=>b-a).forEach(y=>{const t=rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(" ").replace(/\s+/g," ").trim();if(t){n++;ch.push(Pa(t))}});
+   if(i<pdf.numPages)ch.push(new docx.Paragraph({children:[new docx.PageBreak()]}))}
+  if(!n)throw new Error("scan");return[await docx.Packer.toBlob(new docx.Document({sections:[{children:ch}]})),"document.docx"]}],
+["PDF: объединить","application/pdf",1,async fs=>{const d=await PDFLib.PDFDocument.create();for(const f of fs){const s=await PDFLib.PDFDocument.load(await f.arrayBuffer());(await d.copyPages(s,s.getPageIndices())).forEach(p=>d.addPage(p))}return[await PB(d),"merged.pdf"]}],
+["PDF: вырезать страницы","application/pdf",0,async fs=>{const s=await PDFLib.PDFDocument.load(await fs[0].arrayBuffer()),n=s.getPageCount(),ix=[];
+  v("cpages").split(",").forEach(r=>{const[a,b=a]=r.split("-").map(x=>+x.trim());for(let i=a;i<=b;i++)if(i>=1&&i<=n)ix.push(i-1)});if(!ix.length)throw new Error("pages");
+  const d=await PDFLib.PDFDocument.create();(await d.copyPages(s,ix)).forEach(p=>d.addPage(p));return[await PB(d),"pages.pdf"]}],
+["Текст → презентация (.pptx)","",0,async()=>{const p=new PptxGenJS();v("ctext").split(/\n\s*\n/).filter(Boolean).forEach(b=>{const l=b.split("\n").map(x=>x.trim()).filter(Boolean),s=p.addSlide();
+  s.addText(l[0],{x:.5,y:.4,w:9,h:1,fontSize:30,bold:true,color:"1E3A8A"});if(l.length>1)s.addText(l.slice(1).map(t=>({text:t,options:{bullet:true,breakLine:true}})),{x:.7,y:1.5,w:8.6,h:3.6,fontSize:20,valign:"top"});
+  if(!premium)s.addText("RESUME APP · FREE",{x:6.5,y:5.2,w:3.3,h:.3,fontSize:10,color:"999999",align:"right"})});return[await p.write({outputType:"blob"}),"presentation.pptx"]}]];
+CV.forEach(c=>$("ctype").add(new Option(c[0])));
+function convUI(){const c=CV[$("ctype").selectedIndex],f=$("cfile");f.accept=c[1];f.multiple=!!c[2];f.style.display=c[1]?"":"none";$("cpages").style.display=c[0].includes("вырезать")?"":"none";$("ctext").style.display=c[1]?"none":""}
+async function runConv(){if(!user)return alert("Сначала войдите через Google");const c=CV[$("ctype").selectedIndex],fs=[...$("cfile").files];
+ if(c[1]&&!fs.length)return alert("Выберите файл");$("cst").textContent="Работаю…";
+ try{const[b,n]=await c[3](fs);save(b,n,b.type);$("cst").textContent="Готово: "+n}catch(e){console.error(e);$("cst").textContent="Не получилось. Проверьте файл (PDF-скан без текста в Word не превращается)."}}
+
+function renderDoc(){convUI();const d=DT[$("dtype").selectedIndex],ids=["dto","dfio","dpass","dother","dsum","dtext"];
+ ids.forEach((id,k)=>{$(id).style.display=d[1][k]?"":"none";$(id).placeholder=d[1][k]});
+ const f={date:new Date().toLocaleDateString("ru-RU")};ids.forEach(id=>f[id.slice(1)]=v(id));
+ window._dt=d[2](f);
+ $("dp").innerHTML=(premium?"":'<div class="wm">RESUME APP · FREE</div>')+window._dt.split("\n").map(l=>l[0]=="#"?`<div style="text-align:center;font-weight:700;font-size:18pt;margin:14px 0">${esc(l.slice(1))}</div>`:`<div>${esc(l)||"&nbsp;"}</div>`).join("")}
+
+// --- Скачивание: настоящий PDF и DOCX ---
+async function mkPdf(s,fn){
+ const C=s=="resume"?{w:210,m:0}:s=="docs"?{w:170,m:20}:{w:165,m:[20,30,20,15]},ids=s=="resume"?["cv"]:s=="docs"?["dp"]:["tp","tocp"];
+ const box=document.createElement("div");box.style.cssText=`position:fixed;left:-10000px;top:0;width:${C.w}mm;background:#fff`;
+ ids.forEach((id,i)=>{const e=$(id);if(e.style.display=="none")return;const c=e.cloneNode(true);c.removeAttribute("id");
+  c.style.cssText+=";margin:0;border-radius:0;"+(s=="resume"?"":"padding:0;")+(s=="student"&&i==0?"min-height:250mm;page-break-after:always;":"");box.appendChild(c)});
+ document.body.appendChild(box);
+ try{await html2pdf().set({margin:C.m,filename:fn+".pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4"},pagebreak:{mode:["css","legacy"]}}).from(box).save()}finally{box.remove()}}
+async function mkDocx(s,fn){
+ const D=docx,A=D.AlignmentType,P=(t,o={},r={})=>new D.Paragraph({children:[new D.TextRun({text:t,...r})],...o});
+ let ch=[],opt={};
+ if(!premium)ch.push(P("RESUME APP · FREE",{alignment:A.CENTER},{color:"999999",size:18}));
+ if(s=="resume"){const t=L[v("lang")||"ru"],sh=h=>P(h.toUpperCase(),{spacing:{before:240,after:80},border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:"2F6FE0"}}},{bold:true,color:"2F6FE0"});
+  if(photo)ch.push(new D.Paragraph({alignment:A.RIGHT,children:[new D.ImageRun({data:Uint8Array.from(atob(photo.split(",")[1]),c=>c.charCodeAt(0)),type:"jpg",transformation:{width:100,height:100}})]}));
+  ch.push(P(v("name"),{},{bold:true,size:40}),P(v("pos"),{},{size:28,color:"555555"}),P([v("mail"),v("tel"),v("city")].filter(Boolean).join(" · "),{},{color:"666666"}),P(window._meta||"",{},{color:"444444"}));
+  if(v("about"))ch.push(sh(t[0]),...v("about").split("\n").map(l=>P(l)));
+  const js=jobs.filter(j=>j.job||j.duty);if(js.length){ch.push(sh(t[1]));js.forEach(j=>{ch.push(P(j.job,{spacing:{before:120}},{bold:true}));if(j.per)ch.push(P(j.per,{},{color:"888888"}));j.duty.split("\n").filter(Boolean).forEach(l=>ch.push(P("• "+l)))})}
+  const es=edus.filter(Boolean);if(es.length)ch.push(sh(t[2]),...es.map(x=>P(x)));
+  if(v("skills"))ch.push(sh(t[3]),...v("skills").split("\n").map(l=>P(l)))}
+ else if(s=="docs"){window._dt.split("\n").forEach(l=>ch.push(l[0]=="#"?P(l.slice(1),{alignment:A.CENTER,spacing:{before:200,after:200}},{bold:true,size:32}):P(l,{spacing:{line:360}})));opt={font:"Times New Roman",size:28}}
+ else{const al=[A.CENTER,A.CENTER,A.RIGHT,A.CENTER];
+  [...$("tp").children].forEach((e,i)=>e.innerText.split("\n").filter(x=>x.trim()).forEach((l,j)=>ch.push(P(l,{alignment:al[i],spacing:{line:360,before:j==0&&i>0?(i==1?2400:1200):0}},{bold:i==1&&j==0,size:i==1&&j==0?32:28}))));
+  const toc=v("toc").split("\n").filter(Boolean);
+  if(toc.length){ch.push(new D.Paragraph({children:[new D.PageBreak()]}),P($("tocp").firstChild.innerText,{alignment:A.CENTER,spacing:{line:360}},{bold:true}));
+   toc.forEach(l=>{const[a,b=""]=l.split("|");ch.push(new D.Paragraph({tabStops:[{type:D.TabStopType.RIGHT,position:9350,leader:D.LeaderType.DOT}],spacing:{line:360},children:[new D.TextRun({children:[a.trim(),new D.Tab(),b.trim()]})]}))})}
+  opt={font:"Times New Roman",size:28,margin:{top:1134,bottom:1134,left:1701,right:851},footers:{default:new D.Footer({children:[new D.Paragraph({alignment:A.CENTER,children:[new D.TextRun({children:[D.PageNumber.CURRENT]})]})]})}}}
+ const sec={properties:{page:{margin:opt.margin||{top:1134,bottom:1134,left:1134,right:1134}}},children:ch};if(opt.footers)sec.footers=opt.footers;
+ const doc=new D.Document({styles:{default:{document:{run:{font:opt.font||"Arial",size:opt.size||22}}}},sections:[sec]});
+ const bl=await D.Packer.toBlob(doc);save(bl,fn+".docx",bl.type)}
+async function dl(k){if(!user)return alert("Сначала войдите через Google");
+ const s=document.querySelector("section.on").id,fn=s=="resume"?(v("name")||"resume"):s=="docs"?"document":"titul";
+ try{if(k=="pdf")await mkPdf(s,fn);else await mkDocx(s,fn)}catch(e){console.error(e);alert("Не удалось создать файл")}}
+
 
 // --- Язык интерфейса RU / UZ ---
 let ui=localStorage.getItem("ui")||"ru";
@@ -177,7 +319,7 @@ const UZ={"Документы для работы и учёбы":"Ish va o'qish 
 "Учебное заведение, специальность, период":"O'quv muassasasi, mutaxassislik, davr","Навыки":"Ko'nikmalar","Взять данные из резюме":"Ma'lumotlarni rezyumedan olish",
 "Ваше имя":"Ismingiz","Вакансия":"Vakansiya","Компания":"Kompaniya","Имя рекрутера (если знаете)":"Rekruter ismi (bilsangiz)","Коротко о вашем опыте":"Tajribangiz haqida qisqacha",
 "Чем вы полезны компании":"Kompaniyaga qanday foyda keltirasiz","Телефон или email":"Telefon yoki email","Скопировать":"Nusxalash","Скачать .txt":".txt yuklab olish",
-"РЕФЕРАТ":"REFERAT","КУРСОВАЯ РАБОТА":"KURS ISHI","ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА":"BITIRUV MALAKAVIY ISHI","Университет":"Universitet","Факультет, кафедра":"Fakultet, kafedra",
+"РЕФЕРАТ":"REFERAT","САМОСТОЯТЕЛЬНАЯ РАБОТА":"MUSTAQIL ISH","Документы":"Hujjatlar","Файлы":"Fayllar","КУРСОВАЯ РАБОТА":"KURS ISHI","ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА":"BITIRUV MALAKAVIY ISHI","Университет":"Universitet","Факультет, кафедра":"Fakultet, kafedra",
 "Дисциплина":"Fan","Тема работы":"Ish mavzusi","Студент (ФИО)":"Talaba (F.I.Sh.)","Группа":"Guruh","Проверил (ФИО, должность)":"Tekshirdi (F.I.Sh., lavozim)",
 "Оглавление: раздел | страница, например: Введение | 3":"Mundarija: bo'lim | sahifa, masalan: Kirish | 3","Печать / PDF":"Chop etish / PDF",
 "Главная":"Bosh sahifa","Письмо":"Xat","Студентам":"Talabalarga","Выйти":"Chiqish","6 месяцев":"6 oy","Войти через Google":"Google orqali kirish","Тексты для перевода отправляются в сервис MyMemory.":"Tarjima uchun matnlar MyMemory xizmatiga yuboriladi.","Выберите другой язык":"Boshqa tilni tanlang",
