@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Резюме онлайн, титульный лист, PDF в Word — Документы для работы и учёбы"><meta property="og:description" content="Конструктор резюме и сопроводительных писем, титульные листы для курсовых и рефератов (rezyume, titul varaq), заявления, договоры, конвертер PDF, Word и JPG. Узбекистан, Ташкент."><meta property="og:url" content="https://iuy0.github.io/DocMarket/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Документы для работы и учёбы","url":"https://iuy0.github.io/DocMarket/","applicationCategory":"BusinessApplication","inLanguage":["ru","uz"],"description":"Конструктор резюме и сопроводительных писем, титульные листы для курсовых и рефератов (rezyume, titul varaq), заявления, договоры, конвертер PDF, Word и JPG. Узбекистан, Ташкент."}</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <style>
 :root{--bg:#07070f;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--tx:#eef0ff;--mut:#9aa0bf;--acc:#3b82f6}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(600px 400px at 10% 5%,#2b3f6e,transparent),radial-gradient(600px 400px at 95% 20%,#5a3460,transparent),var(--bg);min-height:100vh;padding:16px 16px 110px}
@@ -25,7 +25,7 @@ label{display:block;color:var(--mut);font-weight:600;margin-top:14px}
 .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 40px sans-serif;color:rgba(0,0,0,.08);transform:rotate(-30deg);pointer-events:none}
 .title{font-family:"Times New Roman",serif;text-align:center;min-height:700px;display:flex;flex-direction:column;justify-content:space-between}
 nav{position:fixed;left:12px;right:12px;bottom:14px;max-width:880px;margin:auto;display:flex;justify-content:space-around;padding:16px;border-radius:999px;background:rgba(120,125,150,.35);border:1px solid var(--line);backdrop-filter:blur(20px)}
-nav{gap:0;padding:8px 4px;border-radius:26px}nav a{color:#fff;font-weight:600;text-decoration:none;font-size:10px;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;white-space:nowrap}nav a i{font-style:normal;font-size:21px;line-height:1}nav a.on{color:#9cc2ff}
+nav{gap:0;padding:8px 4px;border-radius:26px}nav a{color:#fff;font-weight:600;text-decoration:none;font-size:10px;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;white-space:nowrap}nav a svg{width:22px;height:22px;stroke-width:1.8}.card h3 svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px;color:#7aa7ff}button svg{width:16px;height:16px;vertical-align:-3px;margin-right:6px}nav a.on{color:#9cc2ff}
 .price{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price div{text-align:center;border:1px solid var(--line);border-radius:22px;padding:16px}.price b{display:block;font-size:22px;margin:6px 0}
 #user{display:flex;align-items:center;gap:10px;justify-content:flex-end}#user img{width:34px;border-radius:50%}
 section{display:none}section.on{display:block}
@@ -42,12 +42,12 @@ section{display:none}section.on{display:block}
 <section id="home" class="on">
 <h1>Документы для работы и учёбы</h1>
 <p class="sub">Резюме, сопроводительные письма и титульные листы по требованиям вуза.</p>
-<div class="card" onclick="go('resume')"><h3>Резюме</h3><p>PDF и Word, три языка, перевод в один клик. Возраст считается сам.</p></div>
-<div class="card" onclick="go('letter')"><h3>Сопроводительное письмо</h3><p>Письмо под вакансию. Данные берутся из резюме.</p></div>
-<div class="card" onclick="go('student')"><h3>Студенческие работы</h3><p>Титульный лист и оглавление для реферата, курсовой, диплома.</p></div>
-<div class="card" onclick="go('docs')"><h3>Документы</h3><p>Заявление, объяснительная, доверенность, расписка, характеристика, договор аренды.</p></div>
-<div class="card" onclick="go('conv')"><h3>Конвертер файлов</h3><p>JPG, PNG, PDF, Word, презентации: превращайте файлы друг в друга.</p></div>
-<div class="card"><h3>Premium — без водяного знака</h3><p>Оплата переводом, затем отправьте чек в Telegram.</p><br>
+<div class="card" onclick="go('resume')"><h3><i data-lucide="file-text"></i>Резюме</h3><p>PDF и Word, три языка, перевод в один клик. Возраст считается сам.</p></div>
+<div class="card" onclick="go('letter')"><h3><i data-lucide="mail"></i>Сопроводительное письмо</h3><p>Письмо под вакансию. Данные берутся из резюме.</p></div>
+<div class="card" onclick="go('student')"><h3><i data-lucide="graduation-cap"></i>Студенческие работы</h3><p>Титульный лист и оглавление для реферата, курсовой, диплома.</p></div>
+<div class="card" onclick="go('docs')"><h3><i data-lucide="files"></i>Документы</h3><p>Заявление, объяснительная, доверенность, расписка, характеристика, договор аренды.</p></div>
+<div class="card" onclick="go('conv')"><h3><i data-lucide="refresh-cw"></i>Конвертер файлов</h3><p>JPG, PNG, PDF, Word, презентации: превращайте файлы друг в друга.</p></div>
+<div class="card"><h3><i data-lucide="crown"></i>Premium — без водяного знака</h3><p>Оплата переводом, затем отправьте чек в Telegram.</p><br>
 <div class="price"><div>15 дней<b>35 000 сум</b><button class="p" onclick="buy('15 дней')">Купить</button></div>
 <div>30 дней<b>60 000 сум</b><button class="p" onclick="buy('30 дней')">Купить</button></div>
 <div>3 месяца<b>160 000 сум</b><button class="p" onclick="buy('3 месяца')">Купить</button></div>
@@ -58,7 +58,7 @@ section{display:none}section.on{display:block}
 <section id="resume">
 <h1>Резюме</h1>
 <div class="card np">
-<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<button class="p" onclick="dl('pdf')"><i data-lucide="file-down"></i>Скачать PDF</button><button class="p" onclick="dl('doc')"><i data-lucide="file-down"></i>Скачать Word</button>
 <p style="font-size:14px;color:var(--mut)">Войдите через Google, чтобы скачать. Бесплатно — с водяным знаком.</p>
 <label>Шаблон и фото</label><div class="row"><select id="tpl"><option>Классика</option><option>Современный</option><option>Минимализм</option></select><input type="file" id="photo" accept="image/*"></div>
 <label>Язык и перевод</label>
@@ -103,7 +103,7 @@ section{display:none}section.on{display:block}
 <input id="chk" placeholder="Проверил (ФИО, должность)">
 <div class="row"><input id="tcity" value="Ташкент"><input id="tyear" value="2026"></div>
 <textarea id="toc" placeholder="Оглавление: раздел | страница, например: Введение | 3"></textarea>
-<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<button class="p" onclick="dl('pdf')"><i data-lucide="file-down"></i>Скачать PDF</button><button class="p" onclick="dl('doc')"><i data-lucide="file-down"></i>Скачать Word</button>
 <div class="req">Оформление (типичные требования вузов, уточните у кафедры): шрифт Times New Roman 14 пт, интервал 1,5, поля: левое 30 мм, правое 15 мм, верх и низ по 20 мм, абзацный отступ 1,25 см, нумерация страниц внизу по центру (на титульном листе не ставится), список литературы в конце. PDF и Word формируются с этими полями.</div>
 </div>
 <div class="paper title" id="tp"></div><div class="paper" id="tocp" style="font-family:'Times New Roman',serif"></div>
@@ -111,14 +111,14 @@ section{display:none}section.on{display:block}
 <section id="docs"><h1>Документы</h1>
 <div class="card np"><select id="dtype"><option>Заявление</option><option>Объяснительная</option><option>Доверенность</option><option>Расписка</option><option>Характеристика</option><option>Договор аренды</option></select>
 <input id="dto"><input id="dfio"><input id="dpass"><input id="dother"><input id="dsum"><textarea id="dtext"></textarea>
-<button class="p" onclick="dl('pdf')">Скачать PDF</button><button class="p" onclick="dl('doc')">Скачать Word</button>
+<button class="p" onclick="dl('pdf')"><i data-lucide="file-down"></i>Скачать PDF</button><button class="p" onclick="dl('doc')"><i data-lucide="file-down"></i>Скачать Word</button>
 <p style="font-size:13px;color:var(--mut)">Образцы документов. Для важных договоров проверьте текст у юриста.</p></div>
 <div class="paper" id="dp" style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5"></div></section>
 <section id="conv"><h1>Конвертер файлов</h1><div class="card np"><select id="ctype"></select><input type="file" id="cfile"><input id="cpages" placeholder="Страницы, например: 1-3,5"><textarea id="ctext" style="min-height:200px" placeholder="Слайды разделяйте пустой строкой. Первая строка — заголовок, остальные — пункты."></textarea>
 <button class="p" onclick="runConv()">Конвертировать</button><p id="cst" style="color:var(--mut)"></p><p style="font-size:13px;color:var(--mut)">Файлы обрабатываются на вашем устройстве и никуда не отправляются. Word ↔ PDF — с простым форматированием.</p></div></section>
 </div>
 
-<nav><a href="#" onclick="go('home')"><i>🏠</i><span>Главная</span></a><a href="#" onclick="go('resume')"><i>📄</i><span>Резюме</span></a><a href="#" onclick="go('letter')"><i>✉️</i><span>Письмо</span></a><a href="#" onclick="go('student')"><i>🎓</i><span>Студентам</span></a><a href="#" onclick="go('docs')"><i>📑</i><span>Документы</span></a><a href="#" onclick="go('conv')"><i>🔄</i><span>Файлы</span></a></nav>
+<nav><a href="#" onclick="go('home')"><i data-lucide="house"></i><span>Главная</span></a><a href="#" onclick="go('resume')"><i data-lucide="file-text"></i><span>Резюме</span></a><a href="#" onclick="go('letter')"><i data-lucide="mail"></i><span>Письмо</span></a><a href="#" onclick="go('student')"><i data-lucide="graduation-cap"></i><span>Студентам</span></a><a href="#" onclick="go('docs')"><i data-lucide="files"></i><span>Документы</span></a><a href="#" onclick="go('conv')"><i data-lucide="refresh-cw"></i><span>Файлы</span></a></nav>
 
 <script>
 // ===== НАСТРОЙКИ =====
@@ -144,7 +144,7 @@ function showUser(){$("user").innerHTML=user?`${user.pic?`<img src="${esc(user.p
 const FIELDS=[...document.querySelectorAll("section input[id]:not([type=file]),section textarea[id]:not(#ltext),section select[id]")];
 function saveForm(){const o={_cur:cur,_jobs:jobs,_edus:edus};FIELDS.forEach(e=>o[e.id]=e.tagName=="SELECT"?e.selectedIndex:e.value);try{localStorage.setItem("form",JSON.stringify(o))}catch(e){}}
 function loadForm(){try{const o=JSON.parse(localStorage.getItem("form")||"{}");FIELDS.forEach(e=>{if(o[e.id]==null)return;if(e.tagName=="SELECT")e.selectedIndex=o[e.id];else e.value=o[e.id]});if(o._cur)cur=o._cur;if(o._jobs&&o._jobs.length)jobs=o._jobs;if(o._edus&&o._edus.length)edus=o._edus}catch(e){}}
-window.onload=()=>{loadForm();drawLists()};
+window.onload=()=>{loadForm();drawLists();try{lucide.createIcons()}catch(e){}};
 addEventListener("afterprint",()=>document.body.classList.remove("pp"));
 
 // --- Резюме ---
